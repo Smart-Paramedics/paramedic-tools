@@ -108,13 +108,6 @@
 <div id="footer-placeholder"></div>
 
 <script>
-// Load footer from external file
-document.addEventListener("DOMContentLoaded", function() {
-  fetch("footer.html").then(r => r.text()).then(html => {
-    document.getElementById("footer-placeholder").innerHTML = html;
-  });
-});
-
 //Add current year to footer
 $(document).ready(function() {
   $.get("footer.html", function(html) {
