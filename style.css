@@ -30,6 +30,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh; /* tracks the iPad's real visible height */
 }
 
 h1, h2, h3 {
@@ -52,15 +53,26 @@ p { line-height: 1.5; color: #555; }
   border-bottom: 1px solid var(--border-light);
   padding: 10px 24px;
   display: flex;
-  lex-wrap: nowrap;
+  flex-wrap: nowrap;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 999;
   box-shadow: 0 1px 4px rgba(0,0,0,0.05);
   height: 50px;
+}
+
+/* The header/footer are injected into these wrappers, so the wrappers
+   (not the injected content) are the flex items of <body>. */
+#header-placeholder {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex: none;
+}
+.tool-page #header-placeholder { min-height: 50px; } /* no layout jump while it loads */
+#footer-placeholder {
+  flex: none;
+  margin-top: auto; /* keeps the footer at the bottom on short pages */
 }
 
 .header-right {
@@ -91,38 +103,6 @@ p { line-height: 1.5; color: #555; }
   font-size: 0.85rem;
 }
 
-
-/* ----------------------------------------------------------
-   STICKY HEADER & FOOTER (desktop)
------------------------------------------------------------ */
-@media (min-width: 769px) {
-  .tool-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-  }
-
-  .site-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-  }
-
-  /* Adjust page layout so content isn't hidden */
-  body {
-    padding-top: var(--header-height);  /* space for header */
-    padding-bottom: var(--footer-height); /* space for footer */
-  }
-
-  .container {
-    height: calc(100vh - var(--footer-height) - var(--header-height));
-    overflow-y: hidden;
-  }
-}
 
 .footer-left {
     padding-right: 10px;
@@ -234,7 +214,6 @@ a.card:hover .button { background: #004d40; }
   font-size: 0.8rem;
   border-top: 1px solid #cde3e1;
   box-shadow: 0 -1px 4px rgba(0,0,0,0.05);
-  margin-top: auto;
   width: 100%;
   display: flex;
   flex-wrap: nowrap;
@@ -271,15 +250,19 @@ object.logo-icon-footer {
 /* ----------------------------------------------------------
    TOOL PAGE STRUCTURE (VIRCA + MSE)
 ----------------------------------------------------------- */
-.container { display: flex; width: 100%; }
-.left, .right { padding: 30px 30px 100px 30px; overflow-y: auto; }
-.left { width: 60%; background: var(--card-bg); }
+/* Default = stacked: input on top, output below, ONE normal page scroll.
+   The side-by-side layout is switched on by orientation further down. */
+.container { display: flex; flex-direction: column; width: 100%; }
+.left, .right {
+  width: 100%;
+  padding: 30px 30px 100px 30px; /* extra bottom room for the floating button */
+  scroll-margin-top: 60px;       /* so the sticky header doesn't cover jump targets */
+}
+.left { background: var(--card-bg); }
 .right {
-  width: 40%;
-  background: #fffbe6;
-  border-left: 2px solid var(--accent);
-  position: sticky; top: 0; 
-  box-shadow: -4px 0 8px rgba(0,0,0,0.05);
+  background: #fffdf2;
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
 }
 
 .section {
@@ -375,10 +358,12 @@ input[type="text"]:focus, textarea:focus {
 #copyAll:hover { background: #004d40; }
 
 /* ----------------------------------------------------------
-   MOBILE FLOATING TOGGLE BUTTON (mobile-only, fade-in/out)
+   FLOATING TOGGLE BUTTON (stacked layout only, fade-in/out)
 ----------------------------------------------------------- */
 .toggle-btn {
-  display: none; /* hidden by default, only visible on mobile via media query */
+  display: flex; /* shown whenever the layout is stacked; hidden in side-by-side mode */
+  align-items: center;
+  justify-content: center;
   position: fixed;
   bottom: 20px;
   right: 20px;
@@ -407,30 +392,20 @@ input[type="text"]:focus, textarea:focus {
 
 /* ----------------------------------------------------------
    RESPONSIVE DESIGN
+
+   The layout is chosen by ORIENTATION, not by width. iPads are
+   744-1024px wide in portrait, so width breakpoints can't tell an
+   iPad in portrait from a small desktop window.
+
+   Default            -> stacked, one normal page scroll
+   Landscape + roomy  -> two panes that scroll independently
 ----------------------------------------------------------- */
 
-/* Medium screens (tablets, small laptops) */
-@media (max-width: 1024px) {
-  .container { flex-direction: column; }
-  .left, .right {
-    width: 100%;
-    height: auto;
-    position: relative;
-    box-shadow: none;
-  }
-  .right {
-    border-left: none;
-    border-top: 2px solid var(--accent);
-    background: #fffdf2;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
-  }
-}
-
-/* Small screens (phones) */
+/* Phones / small tablets: smaller type and padding */
 @media (max-width: 768px) {
   body { font-size: 0.9rem; }
-  .container { flex-direction: column; padding: 10px; }
-  .left, .right { width: 100%; padding: 20px; }
+  .container { padding: 10px; }
+  .left, .right { padding: 20px; }
   .section { margin-bottom: 15px; padding: 12px 16px; }
   .tool-header  { text-align: center; flex-direction: row; }
   .site-footer, .site-footer .split-horizontal { text-align: center; flex-direction: column; }
@@ -438,15 +413,51 @@ input[type="text"]:focus, textarea:focus {
   h3 { font-size: 1rem; }
   #copyAll { font-size: 0.9rem; padding: 10px; }
   .sentence { padding: 12px; }
-  .right { background: #fff; border-top: 2px solid var(--accent); }
-
-  /* Show the floating toggle on phones only */
-  .toggle-btn { display: flex; align-items: center; justify-content: center; }
+  .right { background: #fff; }
 }
 
+/* Side-by-side: landscape tablets and desktops.
+   Header and footer are ordinary flex items, so the panes simply get
+   whatever height is left. No JavaScript measuring needed. */
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 480px) {
+  body.tool-page {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;      /* only the two panes scroll */
+  }
 
-/* Enable scrolling inside flex children on iOS */
-.left, .right {
-  -webkit-overflow-scrolling: touch;
-  overflow-y: auto;
+  .tool-page .container {
+    flex: 1 1 0;
+    min-height: 0;
+    flex-direction: row;   /* panes stretch to the container's height */
+    overflow: hidden;
+  }
+
+  .tool-page .left,
+  .tool-page .right {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;  /* scrolling one pane never drags the page */
+    padding-bottom: 40px;
+  }
+
+  .tool-page .left  { width: 60%; }
+  .tool-page .right {
+    width: 40%;
+    background: #fffbe6;
+    border-top: none;
+    border-left: 2px solid var(--accent);
+    box-shadow: -4px 0 8px rgba(0,0,0,0.05);
+  }
+
+  .toggle-btn { display: none; }  /* not needed when both panes are visible */
+}
+
+/* Touch screens: 16px inputs stop iOS zooming the page on focus
+   (a zoomed page is a common cause of odd scrolling after rotating) */
+@media (hover: none) and (pointer: coarse) {
+  input[type="text"], input[type="number"], textarea, select {
+    font-size: 16px !important;
+  }
 }
