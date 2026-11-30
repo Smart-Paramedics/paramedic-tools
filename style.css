@@ -461,3 +461,117 @@ input[type="text"]:focus, textarea:focus {
     font-size: 16px !important;
   }
 }
+
+/* ----------------------------------------------------------
+   "ADD TO HOME SCREEN" FLAG (injected by install-prompt.js)
+   A floating callout pinned to the top or bottom edge, with an arrow
+   pointing toward the browser button the user needs to tap.
+----------------------------------------------------------- */
+.install-flag {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  width: min(340px, calc(100vw - 24px));
+  margin: 0 auto;
+  padding: 14px 44px 14px 16px;
+  background: var(--accent);
+  color: var(--text-dark);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  animation: ib-in 0.35s ease-out both;
+}
+.install-flag[data-edge="top"]    { top: calc(18px + env(safe-area-inset-top, 0px));
+                                    animation: ib-in 0.35s ease-out both, ib-bob-up 1.4s ease-in-out 0.5s infinite; }
+.install-flag[data-edge="bottom"] { bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+                                    animation: ib-in 0.35s ease-out both, ib-bob-down 1.4s ease-in-out 0.5s infinite; }
+.install-flag[data-align="right"] { margin: 0 12px 0 auto; }
+
+/* Arrow: a rotated square on the edge that faces the browser toolbar */
+.ib-arrow {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  border-radius: 4px;
+  transform: rotate(45deg);
+  right: var(--ib-arrow-right, auto);
+}
+.install-flag[data-arrow-center] .ib-arrow { left: 50%; margin-left: -11px; }
+.install-flag[data-edge="top"]    .ib-arrow { top: -9px; }
+.install-flag[data-edge="bottom"] .ib-arrow { bottom: -9px; }
+
+.install-flag .ib-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.install-flag .ib-close:hover { background: rgba(0, 0, 0, 0.18); }
+
+.install-flag .ib-head {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: #00695c;
+}
+.install-flag .ib-head i { color: #00695c; margin-right: 6px; }
+
+.install-flag .ib-steps { list-style: none; margin: 0; padding: 0; }
+.install-flag .ib-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 6px 0;
+}
+.install-flag .ib-num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #00796b;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  margin-top: 1px;
+}
+.install-flag .ib-text strong { color: #00695c; }
+
+/* Looks like the browser's own button */
+.install-flag .ib-key {
+  display: inline-block;
+  min-width: 26px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #fff;
+  color: #00796b;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: baseline;
+}
+
+@keyframes ib-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+/* Gentle bob toward the button the arrow points at */
+@keyframes ib-bob-up   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes ib-bob-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .install-flag, .install-flag[data-edge] { animation: none; }
+}
