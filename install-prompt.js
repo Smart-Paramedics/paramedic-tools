@@ -1,5 +1,8 @@
 /*
   Smart Paramedics - "Add to Home Screen" prompt
+  Version: 3.1
+  Integrity Checksum: e5431cffa17bf78aea08947a8fcc16639b7d0418f54decf517c6fbc0590e678b
+  Generated: 2026-12-10
 
   Shows a floating flag with an arrow pointing at the browser button the
   user needs to tap, ONLY when:

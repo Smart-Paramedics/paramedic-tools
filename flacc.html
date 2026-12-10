@@ -1,9 +1,9 @@
 <!--
   Paramedic Documentation Suite
-  Version: 3.0 | Author: Vlad da Cunha
+  Version: 3.1 | Author: Vlad da Cunha
   Verified for internal use.
-  Integrity Checksum: d1d564f15de4b0411b78de886bd109385cce8d2356030d0ab5395c50d8365317
-  Generated: 2025-11-13
+  Integrity Checksum: a329a28e82f13e4b21df0c61ce0c7873bdc06095437eec3ad6f5856a4086734d
+  Generated: 2026-12-10
 -->
 
 <!DOCTYPE html>
@@ -12,7 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FLACC Pain Assessment - Smart Paramedics</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3.1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
    <link rel="icon" type="image/png" href="favicon.png">
@@ -32,8 +32,8 @@
 
   <meta name="author" content="Vlad da Cunha">
   <meta name="description" content="Clinical documentation support tool for paramedics – VIRCA, MSE, and FLACC statement generation.">
-  <meta name="version" content="3.0">
-  <meta name="last-updated" content="2026-11-30">
+  <meta name="version" content="3.1">
+  <meta name="last-updated" content="2026-12-10">
 
 
 <!-- Safe and CSP-compliant meta -->
@@ -49,7 +49,8 @@
                img-src 'self' data:;
                connect-src 'self';">
   <link rel="manifest" href="manifest.webmanifest">
-  <script src="install-prompt.js" defer></script>
+  <script src="install-prompt.js?v=3.1" defer></script>
+  <script src="share-overlay.js?v=3.1" defer></script>
 </head>
 <body class="tool-page">
 
@@ -128,7 +129,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  fetch("header.html").then(r=>r.text()).then(h=>{document.getElementById("header-placeholder").innerHTML = h;});
+  fetch("header.html?v=3.1").then(r=>r.text()).then(h=>{document.getElementById("header-placeholder").innerHTML = h;});
 });
 
 $(document).ready(function(){
@@ -278,7 +279,7 @@ $(document).ready(function () {
 
 //Add current year to footer
 $(document).ready(function() {
-  $.get("footer.html", function(html) {
+  $.get("footer.html?v=3.1", function(html) {
     $("#footer-placeholder").html(html);
     $("#currentYear").text(new Date().getFullYear());
   });
