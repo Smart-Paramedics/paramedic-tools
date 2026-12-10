@@ -1,9 +1,9 @@
 <!--
   Paramedic Documentation Suite
-  Version: 3.0 | Author: Vlad da Cunha
+  Version: 3.1 | Author: Vlad da Cunha
   Verified for internal use.
-  Integrity Checksum: 52c40752ca3804d5590f8daf907ad85eef90d2e20a2a98a4dac47396095e7b3d
-  Generated: 2025-11-13
+  Integrity Checksum: 79b0d30177e799e2d832eb12b54cd114b5fef52096bd6554f27e9ea1bea6613d
+  Generated: 2026-12-10
 -->
 
 <!DOCTYPE html>
@@ -12,7 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>In-Field Clinical Tools - Smart Paramedics</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3.1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <link rel="icon" type="image/png" href="favicon.png">
@@ -32,8 +32,8 @@
 
   <meta name="author" content="Vlad da Cunha">
     <meta name="description" content="Clinical documentation support tool for paramedics – VIRCA, MSE, and FLACC statement generation.">
-    <meta name="version" content="3.0">
-    <meta name="last-updated" content="2026-11-30">
+    <meta name="version" content="3.1">
+    <meta name="last-updated" content="2026-12-10">
 
 
     
@@ -50,12 +50,14 @@
                img-src 'self' data:;
                connect-src 'self';">
   <link rel="manifest" href="manifest.webmanifest">
-  <script src="install-prompt.js" defer></script>
+  <script src="install-prompt.js?v=3.1" defer></script>
+  <script src="share-overlay.js?v=3.1" defer></script>
 </head>
 <body>
 
 <header class="hero">
   <h1 class="master-header"><object type="image/svg+xml" data="logo.svg" class="logo-icon"></object> In-Field Clinical Tools</h1>
+  <button type="button" class="share-link share-link--hero" data-share-open aria-haspopup="dialog" aria-label="Share this app"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i><span class="share-label-full">Share this app</span><span class="share-label-short" hidden>Share</span></button>
 </header>
 
 <main class="index">
@@ -112,7 +114,7 @@
 <script>
 //Add current year to footer
 $(document).ready(function() {
-  $.get("footer.html", function(html) {
+  $.get("footer.html?v=3.1", function(html) {
     $("#footer-placeholder").html(html);
     $("#currentYear").text(new Date().getFullYear());
   });
